@@ -1,0 +1,59 @@
+AI Memory System v2.0 — Structure du Projet
+============================================
+
+.
+├── README.md ⭐ (Documentation principale - REFONTE COMPLÈTE)
+├── LICENSE
+├── CHANGELOG.md ✨ (Historique des versions)
+├── SUMMARY.md ✨ (Résumé de la session)
+├── STRUCTURE.txt (Ce fichier)
+│
+├── .claude/
+│   └── AI_MEMORY_INSTRUCTIONS.md (Instructions pour agents)
+│
+├── ai-memory-system/
+│   ├── README.md ⭐ (TL;DR + Modules)
+│   ├── MEMORY_TEMPLATE.md ✨ (Template changelog style)
+│   ├── GIT_HISTORY_IMPORT.md ✨ (Guide import Git)
+│   ├── MULTI_AGENT_MEMORY.md ✨ (Système multi-agents)
+│   │
+│   └── examples/ ✨
+│       ├── backend.memory.example.md (Exemple Backend)
+│       └── frontend.memory.example.md (Exemple Frontend)
+│
+└── docs/
+    ├── AI_MEMORY.md (Mémoire principale)
+    ├── AI_MEMORY_QUICK_REF.md (Résumé 30s)
+    ├── AI_MEMORY_IMPLEMENTATION_SUMMARY.md (Notes implémentation)
+    └── STATUS.md (État actuel)
+
+Légende:
+⭐ = Modifié lors de cette session
+✨ = Créé lors de cette session
+
+Statistiques:
+- Fichiers créés: 7
+- Fichiers modifiés: 2
+- Lignes de documentation: ~2000+
+
+Structure Multi-Agent (exemple):
+================================
+
+docs/
+├── memory/
+│   ├── AI_MEMORY.md              # Index & coordination
+│   ├── backend.memory.md         # Expert Backend/API
+│   ├── frontend.memory.md        # Expert Frontend/UI
+│   ├── devops.memory.md          # Expert DevOps/Infra
+│   ├── security.memory.md        # Expert Sécurité
+│   ├── database.memory.md        # Expert Database
+│   └── architecture.memory.md    # Architecte Système
+│
+├── AI_MEMORY_QUICK_REF.md
+└── STATUS.md
+
+Notes:
+- Format modulaire et évolutif
+- Chaque domaine a sa propre mémoire
+- Cross-references entre fichiers
+- Pas de limite de taille (scaling horizontal)
