@@ -1,18 +1,26 @@
-AI Memory System v2.0 — Structure du Projet
+AI Memory System v2.1 — Structure du Projet
 ============================================
 
 .
-├── README.md ⭐ (Documentation principale - REFONTE COMPLÈTE)
+├── README.md ⭐ (Documentation principale)
 ├── LICENSE
 ├── CHANGELOG.md ✨ (Historique des versions)
 ├── SUMMARY.md ✨ (Résumé de la session)
 ├── STRUCTURE.txt (Ce fichier)
 │
+├── .github/
+│   └── workflows/
+│       └── update-memory.yml ✨ (GitHub Action — auto-update STATUS.md)
+│
 ├── .claude/
-│   └── AI_MEMORY_INSTRUCTIONS.md (Instructions pour agents)
+│   ├── AI_MEMORY_INSTRUCTIONS.md (Instructions pour agents) ⭐
+│   └── commands/ ✨
+│       ├── update-memory.md     (Commande: MAJ mémoire après commit)
+│       ├── bootstrap-memory.md  (Commande: générer mémoire depuis Git)
+│       └── review-memory.md     (Commande: révision mensuelle)
 │
 ├── ai-memory-system/
-│   ├── README.md ⭐ (TL;DR + Modules)
+│   ├── README.md (TL;DR + Modules)
 │   ├── MEMORY_TEMPLATE.md ✨ (Template changelog style)
 │   ├── GIT_HISTORY_IMPORT.md ✨ (Guide import Git)
 │   ├── MULTI_AGENT_MEMORY.md ✨ (Système multi-agents)
@@ -23,18 +31,16 @@ AI Memory System v2.0 — Structure du Projet
 │
 └── docs/
     ├── AI_MEMORY.md (Mémoire principale)
-    ├── AI_MEMORY_QUICK_REF.md (Résumé 30s)
+    ├── AI_MEMORY_QUICK_REF.md (Résumé 30s) ⭐
     ├── AI_MEMORY_IMPLEMENTATION_SUMMARY.md (Notes implémentation)
-    └── STATUS.md (État actuel)
+    ├── STATUS.md (État actuel)
+    ├── REJECTED_IDEAS.md ✨ (Idées rejetées — lookup rapide)
+    ├── MEMORY_CHANGELOG.md ✨ (Historique des fichiers mémoire)
+    └── PERSONAS.md ✨ (Personas / modes d'agents)
 
 Légende:
-⭐ = Modifié lors de cette session
-✨ = Créé lors de cette session
-
-Statistiques:
-- Fichiers créés: 7
-- Fichiers modifiés: 2
-- Lignes de documentation: ~2000+
+⭐ = Modifié
+✨ = Créé
 
 Structure Multi-Agent (exemple):
 ================================
@@ -50,6 +56,9 @@ docs/
 │   └── architecture.memory.md    # Architecte Système
 │
 ├── AI_MEMORY_QUICK_REF.md
+├── REJECTED_IDEAS.md
+├── PERSONAS.md
+├── MEMORY_CHANGELOG.md
 └── STATUS.md
 
 Notes:

@@ -1,0 +1,80 @@
+name: Update AI Memory
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-memory:
+    name: Suggest STATUS.md Update
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+
+      - name: Get recent commits
+        id: commits
+        run: |
+          RECENT=$(git log --oneline -10)
+          echo "recent_commits<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$RECENT" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "last_commit_msg=$(git log -1 --pretty=format:'%s')" >> "$GITHUB_OUTPUT"
+          echo "last_commit_date=$(git log -1 --pretty=format:'%ad' --date=short)" >> "$GITHUB_OUTPUT"
+          echo "last_commit_author=$(git log -1 --pretty=format:'%an')" >> "$GITHUB_OUTPUT"
+
+      - name: Update STATUS.md last-updated date
+        run: |
+          DATE="${{ steps.commits.outputs.last_commit_date }}"
+          sed -i "s/^Last updated: .*/Last updated: $DATE/" docs/STATUS.md
+
+      - name: Check if STATUS.md was changed
+        id: check_changes
+        run: |
+          if git diff --quiet docs/STATUS.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create pull request with updated STATUS.md
+        if: steps.check_changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "docs: auto-update STATUS.md last-updated date [${{ steps.commits.outputs.last_commit_date }}]"
+          branch: auto/update-memory-${{ steps.commits.outputs.last_commit_date }}
+          delete-branch: true
+          title: "docs: auto-update AI memory STATUS.md [${{ steps.commits.outputs.last_commit_date }}]"
+          body: |
+            ## 🤖 Mise à jour automatique de la mémoire AI
+
+            Ce PR a été généré automatiquement après un push sur `main`.
+
+            ### Changements
+            - Mise à jour de `docs/STATUS.md` — date "Last updated" → `${{ steps.commits.outputs.last_commit_date }}`
+
+            ### Commits récents ayant déclenché cette mise à jour
+            ```
+            ${{ steps.commits.outputs.recent_commits }}
+            ```
+
+            ### ⚠️ Action requise
+            Merci de vérifier ce PR et de compléter manuellement `docs/STATUS.md`
+            si des priorités ou des métriques ont changé, puis de merger.
+
+            ---
+            *Généré par le workflow `.github/workflows/update-memory.yml`*
+          labels: |
+            documentation
+            automated
+          draft: false
