@@ -7,7 +7,60 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ---
 
-## [2.0.0] - 2025-12-05
+## [2.1.0] - 2026-03-11
+
+### 🚀 Ajouté
+
+#### Fichiers Mémoire Dédiés
+- **`docs/REJECTED_IDEAS.md`** — Fichier dédié aux idées rejetées
+  - Séparé de `AI_MEMORY.md` pour un lookup rapide
+  - Template d'entrée inclus
+  - Entrées initiales avec contexte et alternatives
+
+- **`docs/MEMORY_CHANGELOG.md`** — Changelog de la mémoire elle-même
+  - Trace l'évolution des fichiers mémoire (pas du code du projet)
+  - Permet de savoir quand et pourquoi la mémoire a changé
+
+- **`docs/PERSONAS.md`** — Définition des personas et modes d'agents
+  - Mode Développeur (défaut), Revue, Onboarding, Automatisation
+  - Instructions de comportement par mode
+  - Fichiers mémoire prioritaires par contexte
+
+#### Claude Custom Commands (.claude/commands/)
+- **`update-memory.md`** — Prompt pour mettre à jour la mémoire après un commit
+- **`bootstrap-memory.md`** — Prompt pour générer la mémoire depuis l'historique Git
+- **`review-memory.md`** — Prompt pour la révision mensuelle des fichiers mémoire
+
+#### GitHub Actions
+- **`.github/workflows/update-memory.yml`** — Workflow de mise à jour automatique
+  - Déclenché sur chaque push sur `main`
+  - Met à jour la date "Last updated" dans `docs/STATUS.md`
+  - Ouvre un draft PR pour validation humaine
+
+### 📈 Amélioré
+- **`.claude/AI_MEMORY_INSTRUCTIONS.md`** — Référence aux nouveaux fichiers et commandes
+- **`docs/AI_MEMORY_QUICK_REF.md`** — Mise à jour des fichiers clés et commandes disponibles
+- **`STRUCTURE.txt`** — Mise à jour pour refléter la structure v2.1
+
+### 🎯 Concepts Introduits
+
+#### REJECTED_IDEAS.md Dédié
+- Lookup rapide sans parcourir toute la timeline
+- Format standardisé avec condition de réévaluation
+- Séparation des préoccupations (mémoire vs rejets)
+
+#### Claude Custom Commands
+- Prompts sauvegardés dans `.claude/commands/`
+- Exécutables directement depuis Claude Code
+- Couvrent le cycle de vie complet de la mémoire
+
+#### GitHub Action d'automatisation (v3.0 roadmap)
+- Premier pas vers l'automatisation de la mise à jour mémoire
+- Approche PR (pas de commit direct) pour garder le contrôle humain
+
+---
+
+
 
 ### 🚀 Ajouté
 
@@ -118,9 +171,9 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [À venir]
 
-### v3.0 — Automation 🔮
+### v3.0 — Automation 🚧
+- [x] GitHub Action pour auto-update STATUS.md après commits
 - [ ] CLI pour générer mémoires automatiquement
-- [ ] GitHub Action pour auto-update après commits
 - [ ] Détection automatique de domaines d'expertise
 - [ ] Suggestions de cross-refs par AI
 - [ ] Dashboard de métriques et analytics

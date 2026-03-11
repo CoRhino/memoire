@@ -113,10 +113,23 @@ ai-memory-system/
 │   ├── backend.memory.example.md  # Exemple mémoire Backend
 │   └── frontend.memory.example.md # Exemple mémoire Frontend
 │
+├── .claude/                       # Instructions pour Claude Code
+│   ├── AI_MEMORY_INSTRUCTIONS.md  # Instructions d'agent
+│   └── commands/                  # Commandes Claude prêtes à l'emploi
+│       ├── update-memory.md       # MAJ mémoire après commit
+│       ├── bootstrap-memory.md    # Générer mémoire depuis Git
+│       └── review-memory.md       # Révision mensuelle
+│
+├── .github/workflows/
+│   └── update-memory.yml          # Auto-update STATUS.md via GitHub Actions
+│
 └── docs/                          # Documentation projet
     ├── AI_MEMORY.md               # Mémoire principale (à créer)
     ├── AI_MEMORY_QUICK_REF.md     # Résumé 30 secondes
-    └── STATUS.md                  # État actuel du projet
+    ├── STATUS.md                  # État actuel du projet
+    ├── REJECTED_IDEAS.md          # Idées rejetées (lookup rapide)
+    ├── PERSONAS.md                # Modes d'agents / personas
+    └── MEMORY_CHANGELOG.md        # Historique des fichiers mémoire
 ```
 
 ---
@@ -296,16 +309,26 @@ Au démarrage de chaque session:
 1. Lis docs/AI_MEMORY.md (mémoire principale)
 2. Lis docs/STATUS.md (état actuel)
 3. Lis docs/AI_MEMORY_QUICK_REF.md (résumé)
+4. Consulte docs/REJECTED_IDEAS.md avant de proposer des solutions
 
 Avant toute action:
 - Vérifie les préférences utilisateur
 - Respecte les anti-patterns documentés
 - Check les décisions passées
+```
 
-Après chaque tâche majeure:
-- Mets à jour AI_MEMORY.md (timeline)
-- Documente les décisions prises
-- Ajoute les leçons apprises
+#### Claude Custom Commands
+
+Des commandes prêtes à l'emploi dans `.claude/commands/` :
+
+| Commande | Usage |
+|---|---|
+| `update-memory.md` | Mettre à jour la mémoire après un commit |
+| `bootstrap-memory.md` | Générer la mémoire depuis l'historique Git |
+| `review-memory.md` | Révision mensuelle des fichiers mémoire |
+
+```bash
+# Dans Claude Code, utilisez /update-memory, /bootstrap-memory, /review-memory
 ```
 
 ### GitHub Copilot / Cursor
@@ -382,9 +405,9 @@ git commit -m "feat: implement user export"
 - [ ] Templates pour autres domaines
 - [ ] Outils de validation cross-refs
 
-### v3.0 — Automation 🔮
+### v3.0 — Automation 🚧
+- [x] GitHub Action pour auto-update STATUS.md après commits
 - [ ] CLI pour générer mémoires
-- [ ] GitHub Action pour auto-update
 - [ ] Détection automatique de domaines
 - [ ] Suggestions de cross-refs par AI
 - [ ] Métriques et analytics
